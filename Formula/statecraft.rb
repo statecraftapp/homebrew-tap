@@ -1,7 +1,7 @@
 class Statecraft < Formula
   desc "CLI and local sync daemon for Statecraft"
   homepage "https://statecraftapp.com/"
-  version "3.5.0"
+  version "3.6.0"
   license "MIT"
 
   livecheck do
@@ -12,20 +12,20 @@ class Statecraft < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/statecraftapp/statecraft/releases/download/v#{version}/statecraft-darwin-arm64.tar.gz"
-      sha256 "2757f1a00b883ebc2a81c9adb6a733ae666c25b3bf95c94f7f53e49f71dee72a"
+      sha256 "cc713a97ad281a1a29e65d8157dd2eb8b990c2509ac24c1f31874a722e10b3bd"
     else
       url "https://github.com/statecraftapp/statecraft/releases/download/v#{version}/statecraft-darwin-x64.tar.gz"
-      sha256 "a081615142b7ff1d37fe4079455d616b01e93ef2d2ad01e6c2b0a6b1e8710e00"
+      sha256 "3c99d56a824b84179fad7c43e2daea4ed59accbb3a3b4cd734b82025c19e75fb"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/statecraftapp/statecraft/releases/download/v#{version}/statecraft-linux-arm64.tar.gz"
-      sha256 "59396b03ae49cb0b76b3778fc234f7d318a26a84c3afdb936109ef779f5e11e4"
+      sha256 "3234b6a4660df2a83b861a0aa1e09b5ce482d4680fd311d4c3c334806df0f2be"
     else
       url "https://github.com/statecraftapp/statecraft/releases/download/v#{version}/statecraft-linux-x86_64.tar.gz"
-      sha256 "f05ad8b72f9579d86a96b9153e559fb5ca5919cd593a5d08adff231619997a3e"
+      sha256 "70029d29346a095ab064f780f3c094e5d2f268cae601b6cef148152d8ce818a7"
     end
   end
 

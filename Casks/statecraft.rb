@@ -1,8 +1,11 @@
 cask "statecraft" do
-  version "3.5.0"
-  sha256 "af9856dfb8e9a5ad328438f081828b858921a06bf16ca1e5838d9e695429eda9"
+  arch arm: "arm64", intel: "x64"
 
-  url "https://github.com/statecraftapp/statecraft/releases/download/v#{version}/Statecraft-macos-arm64.dmg"
+  version "3.6.0"
+  sha256 arm:   "d17a0a05f49e5126db73291c5b55ac168111c11ef4de7f3489b22bd69c89f9f4",
+         intel: "bcff352fd3cbcf6df28d0866a7fcc07819ce05525b219bd82430ec8e26f3fdf7"
+
+  url "https://github.com/statecraftapp/statecraft/releases/download/v#{version}/Statecraft-macos-#{arch}.dmg"
   name "Statecraft"
   desc "Local-first canvas for designing and reviewing real React and Vue user flows"
   homepage "https://statecraftapp.com/"
@@ -12,7 +15,6 @@ cask "statecraft" do
     strategy :github_latest
   end
 
-  depends_on arch: :arm64
   depends_on macos: ">= :big_sur"
   conflicts_with formula: "statecraft"
 
