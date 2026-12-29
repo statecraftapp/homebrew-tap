@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  audit-macos:
+    name: Audit Cask & Formula (macOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Tap local checkout and run brew style + audit
+        run: |
+          set -euo pipefail
+          TAP_DIR="$(brew --repository)/Library/Taps/statecraftapp/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+
+          brew style statecraftapp/tap
+          brew audit --cask statecraftapp/tap/statecraft
+          brew audit --formula statecraftapp/tap/statecraft
+
+      - name: Install and test CLI formula
+        run: |
+          set -euo pipefail
+          brew install --verbose statecraftapp/tap/statecraft
+          brew test statecraftapp/tap/statecraft
+          brew uninstall statecraftapp/tap/statecraft
+
+  audit-linux:
+    name: Test CLI Formula (Linuxbrew)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Homebrew on Linux
+        run: |
+          set -euo pipefail
+          if ! command -v brew >/dev/null 2>&1; then
+            NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+          fi
+          echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
+
+      - name: Tap, install, and test CLI formula
+        run: |
+          set -euo pipefail
+          TAP_DIR="$(brew --repository)/Library/Taps/statecraftapp/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          rm -rf "$TAP_DIR"
+          ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+
+          brew install --verbose statecraftapp/tap/statecraft
+          brew test statecraftapp/tap/statecraft
+          brew uninstall statecraftapp/tap/statecraft
