@@ -1,9 +1,9 @@
 cask "statecraft" do
   arch arm: "arm64", intel: "x64"
 
-  version "3.6.0"
-  sha256 arm:   "d17a0a05f49e5126db73291c5b55ac168111c11ef4de7f3489b22bd69c89f9f4",
-         intel: "bcff352fd3cbcf6df28d0866a7fcc07819ce05525b219bd82430ec8e26f3fdf7"
+  version "3.6.1"
+  sha256 arm:   "65a62f727d64eaad2b9fbd0ea1eac365bd15a29ae449810f3cba964187500a89",
+         intel: "c15acc9a2f2b8da2263907ccc99ea4d98eb59e6e8d7c6a7e4e6db778e62d0e07"
 
   url "https://github.com/statecraftapp/statecraft/releases/download/v#{version}/Statecraft-macos-#{arch}.dmg"
   name "Statecraft"
